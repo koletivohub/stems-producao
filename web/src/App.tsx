@@ -77,11 +77,36 @@ function useTone(label: string) {
   return 'text-muted'
 }
 
+function formatDuration(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds <= 0) return ''
+  const total = Math.round(seconds)
+  const minutes = Math.floor(total / 60)
+  const remain = total % 60
+  return `${minutes}:${remain.toString().padStart(2, '0')}`
+}
+
 function Player({ src, label }: { src: string; label: string }) {
+  const [duration, setDuration] = useState('')
+
   return (
     <label className="flex flex-col gap-1 text-xs text-muted">
-      {label}
-      <audio controls preload="none" src={src} className="h-9 w-full" />
+      <span className="flex items-center justify-between gap-3">
+        <span>{label}</span>
+        <span>{duration || '…'}</span>
+      </span>
+      <audio
+        controls
+        preload="metadata"
+        src={src}
+        className="h-9 w-full"
+        onLoadedMetadata={(event) => setDuration(formatDuration(event.currentTarget.duration))}
+        onPlay={(event) => {
+          const current = event.currentTarget
+          document.querySelectorAll('audio').forEach((audio) => {
+            if (audio !== current) audio.pause()
+          })
+        }}
+      />
     </label>
   )
 }
