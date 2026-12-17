@@ -7,7 +7,8 @@ O corpus controlado é gerado no código. A grade usa o HT Demucs. En Den Dino e
 - [Proposta](docs/proposta.pdf)
 - [Artigo](docs/artigo.pdf)
 - [Relatório](docs/resultados.pdf)
-- Front em `web/`, com os números de `web/public/results.json`
+- Front: https://stems-producao.vercel.app
+- Repositório: https://github.com/koletivohub/stems-producao
 
 Para repetir a medida:
 
