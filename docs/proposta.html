@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Projeto de pesquisa — Limites da separação automática de stems</title>
+<style>
+  @page { size: A4; margin: 3cm 2cm 2cm 3cm;
+    @bottom-right { content: counter(page); font-family: "Times New Roman", Times, serif; font-size: 10pt; } }
+  html { font-family: "Times New Roman", Times, serif; font-size: 12pt; }
+  body { margin: 0; color: #000; line-height: 1.5; text-align: justify; }
+  h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; text-align: left; margin: 24pt 0 12pt; }
+  h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 18pt 0 12pt; }
+  p { margin: 0 0 12pt; }
+  .cover { text-align: center; margin-bottom: 24pt; }
+  .cover p { text-align: center; margin: 0 0 6pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.15; margin: 6pt 0 12pt; }
+  th, td { border: 1px solid #000; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  .caption { font-size: 10pt; text-align: center; margin: 0 0 12pt; }
+  .refs p { margin: 0 0 12pt; text-align: left; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <p>FACULDADE CENTRAL DE MINAS</p>
+  <p>Pós-graduação lato sensu em Produção Musical</p>
+  <p><strong>PROJETO DE PESQUISA</strong></p>
+  <p><strong>LIMITES DA SEPARAÇÃO AUTOMÁTICA DE STEMS COMO FERRAMENTA DE PRODUÇÃO EM MÚSICA ELETRÔNICA</strong></p>
+  <p>Arthur Moura Barbosa</p>
+  <p>2026</p>
+</div>
+
+<h1>1 Tema</h1>
+<p>O tema deste projeto é a separação automática de stems na produção de música eletrônica. Stem, no vocabulário de estúdio, designa o grupo de canais já equilibrado que segue para a mixagem final: bateria, baixo, harmonia e voz são os quatro grupos consagrados nos conjuntos de avaliação da área. A separação automática estima esses grupos a partir de uma mistura estéreo pronta, quando a sessão original não está disponível.</p>
+<p>O recorte não é o desenvolvimento de um novo modelo nem o exame genérico da inteligência artificial na música. O recorte é o uso do estimador como ferramenta de produção: em que etapa da cadeia eletrônica o stem estimado ainda serve para remix, sample flip, rebalance de loop ou remoção de vocal, e em que condição de transiente, subgrave, reverberação ou fase ele deixa de servir.</p>
+
+<h1>2 Problema</h1>
+<p>Em quais etapas da produção de música eletrônica a separação automática de stems permanece utilizável, e em quais condições de transiente, subgrave, reverberação e fase ela deixa de servir à mixagem?</p>
+<p>A pergunta pede um limite operacional. Um número alto de relação sinal-distorção em um conjunto de pop ocidental não responde, por si, se o kick estimado aguenta um sidechain, se a cauda de um vocal processado permanece no stem de voz ou se um cancelamento de fase no grave sobrevive à estimação. O problema está nessa distância entre a métrica de laboratório e a decisão de mixagem.</p>
+
+<h1>3 Justificativa</h1>
+<p>A produção eletrônica trabalha o tempo todo com material que não nasceu na sessão: loops, acapellas, referências e faixas inteiras. Quando o produtor precisa de um elemento isolado e não possui o multitrack, a separação automática passou a ocupar o lugar que antes cabia à equalização estreita, ao gate e ao recorte manual. Cano et al. (2019) situam esse uso no próprio enunciado da tarefa: rebalancear, suprimir ou reposicionar uma fonte deixa de ser simples assim que só existe a mistura final, em geral já filtrada e reverberada.</p>
+<p>Stöter et al. (2019) descrevem a mesma demanda a partir do estúdio. A separação interessa para remix, para reabertura do panorama, para upmix e para extração, do karaokê à construção de sample. O texto também registra o limite material dessa promessa: a música comercial está sob direito autoral e os stems originais são ativo de gravadora, de modo que a avaliação aberta depende de conjuntos cedidos. O produtor, no dia a dia, aplica o modelo justamente sobre o material para o qual não existe stem de referência.</p>
+<p>Há, portanto, uma distorção de expectativa. O discurso de produto trata a separação como reversão da mixagem. A literatura trata a separação como estimação, com erro de interferência, de artefato e de filtragem. Vincent, Gribonval e Févotte (2006) separam esses erros na medida clássica de desempenho. Le Roux et al. (2019, p. 626-630) mostram que a implementação mais difundida dessa medida foi usada além do que o cálculo sustentava, em especial na separação de um canal, e propõem a relação sinal-distorção invariante à escala. Sem esse cuidado, um ganho de décimos de decibel vira argumento de superioridade.</p>
+<p>O projeto responde a essa distorção com dois movimentos. O primeiro é a revisão da literatura que fixa o que já se sabe sobre modelos abertos, conjuntos de teste e métricas. O segundo é uma ilustração computacional, com stems conhecidos, para tornar visível onde a estimativa quebra. A ilustração não substitui a revisão e não é pesquisa de campo: não há banca de escuta, não há relato de sessão e não há faixa de terceiros. O manual do curso fixa a revisão bibliográfica como método do trabalho de conclusão e não aceita estudo de caso, pesquisa de campo nem relato de experiência. A ilustração entra no artigo apenas como confronto resumido entre o que a literatura mede e o que um protocolo reprodutível mostra em condições nomeadas.</p>
+
+<h1>4 Objetivos</h1>
+<h2>4.1 Objetivo geral</h2>
+<p>Delimitar em que etapas da produção de música eletrônica a separação automática de stems permanece utilizável e em que condições de transiente, subgrave, reverberação e fase a estimativa deixa de servir à mixagem.</p>
+<h2>4.2 Objetivos específicos</h2>
+<p>Reunir o referencial que define a tarefa de quatro stems, os modelos abertos Demucs, Spleeter e Open-Unmix, o conjunto MUSDB18 e as métricas SDR e SI-SDR.</p>
+<p>Descrever um protocolo reprodutível, com corpus sintético de seis clipes e um trecho alinhado de material multitrack, usando o modelo aberto HT Demucs.</p>
+<p>Fixar critérios operacionais de uso na mix, derivados da SI-SDR, do erro de energia abaixo de 80 Hz, da correlação de onset, do vazamento de cauda e da correlação entre stems estimados.</p>
+<p>Comparar a configuração mais leve e as configurações com mais deslocamentos temporais e mais sobreposição, e registrar qual delas o protocolo seleciona.</p>
+
+<h1>5 Revisão bibliográfica</h1>
+<p>A separação de fontes musicais parte de uma mistura e busca as fontes que a compuseram. Cano et al. (2019) lembram que a definição de fonte, na prática, é relaxada: muitas vezes o alvo é um grupo de instrumentos parecidos, não um microfone isolado. É esse relaxamento que autoriza os quatro stems de bateria, baixo, demais instrumentos e voz. A mesma revisão enumera o que torna a tarefa difícil numa gravação estéreo: há mais fontes do que canais, a mistura varia no tempo e o processamento de estúdio inclui filtro e reverberação, por vezes não linear.</p>
+<p>Antes das redes, a área explorou fatoração de matrizes e modelos estatísticos da mistura. Stöter et al. (2019) reconstituem esse arco e observam que a avaliação sistemática só se tornou viável quando surgiram conjuntos com stems de referência. O MUSDB18, descrito por Rafii et al. (2017), reúne 150 faixas, cerca de dez horas, com os quatro stems e a mistura. O conjunto passou a ser a base comum de treino e de teste. Mitsufuji et al. (2022) reconhecem o avanço e também o viés: predomínio de pop ocidental e participação limitada de engenheiros de mixagem. O Music Demixing Challenge de 2021 foi desenhado para medir sistemas num conjunto oculto, com mais gêneros e mais mãos na mixagem.</p>
+<p>Três implementações abertas organizam o uso fora do laboratório. Hennequin et al. (2020) apresentam o Spleeter, modelo pré-treinado pensado para ser rápido o bastante para o uso por quem produz. Stöter et al. (2019) apresentam o Open-Unmix como referência reprodutível, com o argumento de que a falta de uma base aberta e forte fazia cada artigo comparar-se apenas ao próprio baseline. Défossez et al. (2019) deslocam a estimação para o domínio da forma de onda com o Demucs. Défossez (2021) combina espectrograma e forma de onda no Hybrid Demucs. Rouard, Massa e Défossez (2022) incorporam um transformer híbrido, arquitetura distribuída como HT Demucs e adotada neste protocolo por ser aberta e por ter liderado o quadro restrito ao MUSDB18-HQ no desafio de 2021, com SDR médio de 7,328 dB no relato de Mitsufuji et al. (2022).</p>
+<p>A métrica que sustenta esses números pede leitura cautelosa. Vincent, Gribonval e Févotte (2006) decompõem a distorção em interferência, artefato e erro de filtragem. Le Roux et al. (2019) argumentam que o SDR do BSS Eval, quando aplicado sem o cuidado de escala e de janela, produz diferenças pequenas que não sustentam a conclusão que se tira delas, e formulam o SI-SDR. O protocolo deste projeto adota o SI-SDR como medida global e acrescenta medidas locais que a média de uma faixa inteira esconde: energia abaixo de 80 Hz, correlação da curva de onset, energia da cauda depois do sinal seco e correlação entre os stems estimados.</p>
+<p>O que a literatura não entrega pronto é a tradução desses números para a decisão de produção eletrônica. Um SDR de cerca de 7 dB no desafio indica estimativa utilizável em média, no material daquele teste. Não diz se o subgrave de um kick em 40 Hz foi preservado, se um transiente de poucos milissegundos sobreviveu, se a cauda de reverberação ficou no vocal ou se um cancelamento de fase no grave foi reconstruído como corpo. Essas quatro condições são o complemento que a revisão sozinha não fecha e que a ilustração computacional torna mensurável.</p>
+
+<h1>6 Metodologia</h1>
+<p>O trabalho de conclusão adota a revisão bibliográfica como método, em conformidade com o manual da pós-graduação. O levantamento cobre Google Acadêmico, SciELO, Periódicos CAPES e arXiv. Entram textos com autoria, data e veículo identificáveis, que tratem de separação de fontes musicais, de métrica de separação ou de implementação aberta de stem. Ficam de fora matérias de produto sem método, tutoriais sem fonte e qualquer número de página que não conste do documento lido. A leitura organiza três eixos: definição da tarefa, modelos e conjuntos, métricas e seus limites. A síntese responde à pergunta do projeto no plano do que já está publicado.</p>
+<p>A ilustração computacional é anexo reprodutível dessa leitura, não uma pesquisa de campo. O corpus controlado é gerado em Python, a 44,1 kHz, com dez segundos por clipe e com a mistura exatamente igual à soma dos quatro stems. São seis condições: remix denso; sample flip, com um compasso fatiado e reordenado; rebalance de loop, com síntese grave ocupando a região do kick; vocal seco; vocal cuja parte seca cessa por volta de seis segundos e cuja cauda segue até o fim; e um clipe de estresse com kick em cancelamento de fase, transiente muito curto e baixo em 40 Hz. Como os stems são conhecidos, o erro tem denominador.</p>
+<p>O modelo é o HT Demucs, pesos públicos, inferência em CPU. A busca é uma grade fechada de quatro configurações: um ou dois deslocamentos temporais, sobreposição de 0,25 ou de 0,50. A configuração vencedora é a de maior SI-SDR médio que mantenha o erro médio de energia abaixo de 80 Hz em até 8 dB e a correlação média de onset em pelo menos 0,35. Se a segunda melhor ficar a menos de 0,3 dB, o protocolo fica com a mais leve. Os limiares de uso na mix são operacionais e declarados como tais: SI-SDR igual ou superior a 8 dB indica stem utilizável com correção leve; de 4 dB até menos de 8 dB indica uso com edição; abaixo de 4 dB indica quebra para uso direto.</p>
+<p>Depois da escolha, a mesma configuração roda sobre um trecho de 20 segundos de En Den Dino. Os arquivos de origem estão alinhados, a 48 kHz, em estéreo, com 297,4 segundos: kick, hat, snare, baixo e strings. Não há vocal nem bounce. A bateria de referência é a soma de kick, hat e snare; as strings entram como o stem “other”; a voz de referência é silêncio; o mix é a soma. O trecho publicado é o de maior energia de kick, não os cinco minutos. Os mixes de terceiros depositados à parte permanecem fora do repositório, do relatório e da interface.</p>
+<p>A redação do artigo segue a terceira pessoa e a apresentação gráfica do manual: fonte Times New Roman 12, margens de 3 cm, 2 cm, 3 cm e 2 cm, entrelinha 1,5, texto justificado, seções em maiúsculas e negrito, sem recuo de parágrafo e sem quebra de página entre seções. As referências seguem autoria, título destacado, veículo, local quando houver, editora quando houver e data. Citação com página só ocorre quando a página foi confirmada no documento.</p>
+
+<h1>7 Cronograma</h1>
+<p class="caption">Quadro 1 — Etapas do projeto</p>
+<table>
+  <thead><tr><th>Etapa</th><th>Novembro de 2026</th><th>Dezembro de 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Delimitação do problema e dos objetivos</td><td>Concluída</td><td></td></tr>
+    <tr><td>Levantamento e leitura das fontes</td><td>Concluída</td><td>Revisão pontual</td></tr>
+    <tr><td>Protocolo computacional e métricas</td><td></td><td>Execução</td></tr>
+    <tr><td>Redação do artigo e do relatório</td><td></td><td>Execução</td></tr>
+    <tr><td>Revisão da forma ABNT</td><td></td><td>Fechamento</td></tr>
+  </tbody>
+</table>
+<p>Fonte: elaborado pelo autor (2026).</p>
+
+<h1>Referências</h1>
+<div class="refs">
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 10520</strong>: informação e documentação — citações em documentos — apresentação. Rio de Janeiro: ABNT, 2002.</p>
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 14724</strong>: informação e documentação — trabalhos acadêmicos — apresentação. Rio de Janeiro: ABNT, 2011.</p>
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 6023</strong>: informação e documentação — referências — elaboração. Rio de Janeiro: ABNT, 2018.</p>
+<p>CANO, Estefanía; FITZGERALD, Derry; LIUTKUS, Antoine; PLUMBLEY, Mark D.; STÖTER, Fabian-Robert. Musical source separation: an introduction. <strong>IEEE Signal Processing Magazine</strong>, v. 36, n. 1, p. 31-40, jan. 2019.</p>
+<p>DÉFOSSEZ, Alexandre. Hybrid spectrogram and waveform source separation. <strong>arXiv</strong>:2111.03600, 2021. Disponível em: https://arxiv.org/abs/2111.03600. Acesso em: 17 dez. 2026.</p>
+<p>DÉFOSSEZ, Alexandre; USUNIER, Nicolas; BOTTOU, Léon; BACH, Francis. Music source separation in the waveform domain. <strong>arXiv</strong>:1911.13254, 2019. Disponível em: https://arxiv.org/abs/1911.13254. Acesso em: 17 dez. 2026.</p>
+<p>HENNEQUIN, Romain; KHLIF, Anis; VOITURET, Felix; MOUSSALLAM, Manuel. Spleeter: a fast and efficient music source separation tool with pre-trained models. <strong>Journal of Open Source Software</strong>, v. 5, n. 50, p. 2154, 2020.</p>
+<p>LE ROUX, Jonathan; WISDOM, Scott; ERDOGAN, Hakan; HERSHEY, John R. SDR — half-baked or well done? In: IEEE INTERNATIONAL CONFERENCE ON ACOUSTICS, SPEECH AND SIGNAL PROCESSING, 2019, Brighton. <strong>Proceedings</strong> [...]. Brighton: IEEE, 2019. p. 626-630.</p>
+<p>MITSUFUJI, Yuki; FABBRO, Giorgio; UHLICH, Stefan; STÖTER, Fabian-Robert; DÉFOSSEZ, Alexandre; KIM, Minseok; CHOI, Woosung; YU, Chin-Yun; CHEUK, Kin-Wai. Music Demixing Challenge 2021. <strong>Frontiers in Signal Processing</strong>, v. 1, 808395, 2022. Disponível em: https://doi.org/10.3389/frsip.2021.808395. Acesso em: 17 dez. 2026.</p>
+<p>RAFII, Zafar; LIUTKUS, Antoine; STÖTER, Fabian-Robert; MIMILAKIS, Stylianos Ioannis; BITTNER, Rachel. MUSDB18: a corpus for music separation. 2017. Disponível em: https://doi.org/10.5281/zenodo.1117372. Acesso em: 17 dez. 2026.</p>
+<p>ROUARD, Simon; MASSA, Francisco; DÉFOSSEZ, Alexandre. Hybrid transformers for music source separation. <strong>arXiv</strong>:2211.08553, 2022. Disponível em: https://arxiv.org/abs/2211.08553. Acesso em: 17 dez. 2026.</p>
+<p>STÖTER, Fabian-Robert; UHLICH, Stefan; LIUTKUS, Antoine; MITSUFUJI, Yuki. Open-Unmix: a reference implementation for music source separation. <strong>Journal of Open Source Software</strong>, v. 4, n. 41, p. 1667, 2019.</p>
+<p>VINCENT, Emmanuel; GRIBONVAL, Rémi; FÉVOTTE, Cédric. Performance measurement in blind audio source separation. <strong>IEEE Transactions on Audio, Speech, and Language Processing</strong>, v. 14, n. 4, p. 1462-1469, 2006.</p>
+</div>
+<script>
+  document.title = "Projeto de pesquisa — Arthur Moura Barbosa";
+</script>
+</body>
+</html>

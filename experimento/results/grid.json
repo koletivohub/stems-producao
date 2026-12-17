@@ -1,0 +1,34 @@
+[
+  {
+    "shifts": 1,
+    "overlap": 0.25,
+    "id": "s1_o025",
+    "mean_si_sdr": -2.281,
+    "mean_sub_error_db": 10.508,
+    "mean_onset_corr": 0.466
+  },
+  {
+    "shifts": 1,
+    "overlap": 0.5,
+    "id": "s1_o05",
+    "mean_si_sdr": -1.201,
+    "mean_sub_error_db": 10.371,
+    "mean_onset_corr": 0.466
+  },
+  {
+    "shifts": 2,
+    "overlap": 0.25,
+    "id": "s2_o025",
+    "mean_si_sdr": 0.384,
+    "mean_sub_error_db": 10.413,
+    "mean_onset_corr": 0.468
+  },
+  {
+    "shifts": 2,
+    "overlap": 0.5,
+    "id": "s2_o05",
+    "mean_si_sdr": -0.951,
+    "mean_sub_error_db": 10.513,
+    "mean_onset_corr": 0.468
+  }
+]

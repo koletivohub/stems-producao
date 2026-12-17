@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Relatório — protocolo de separação de stems</title>
+<style>
+@page { size: A4; margin: 3cm 2cm 2cm 3cm;
+  @bottom-right { content: counter(page); font-family: "Times New Roman", Times, serif; font-size: 10pt; } }
+html { font-family: "Times New Roman", Times, serif; font-size: 12pt; }
+body { margin: 0; color: #000; line-height: 1.5; text-align: justify; }
+h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; text-align: left; margin: 24pt 0 12pt; }
+h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 18pt 0 12pt; }
+p { margin: 0 0 12pt; }
+.center, .caption { text-align: center; }
+.caption { font-size: 10pt; margin: 12pt 0 6pt; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.15; margin: 0 0 6pt; }
+th, td { border: 1px solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+img { width: 100%; margin: 6pt 0; }
+.refs p { margin: 0 0 12pt; text-align: left; }
+.kw { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<p class="center"><strong>RELATÓRIO DO PROTOCOLO COMPUTACIONAL</strong></p>
+<p class="center">Limites da separação automática de stems como ferramenta de produção em música eletrônica</p>
+<p class="center">Arthur Moura Barbosa</p>
+<p class="center">Pós-graduação lato sensu em Produção Musical — Faculdade Central de Minas — 2026</p>
+<h1>1 Objetivo do protocolo</h1>
+<p>Este relatório registra a ilustração computacional que acompanha o artigo de revisão. O objetivo é medir, com stems conhecidos, em que etapa da produção eletrônica a estimativa do HT Demucs permanece utilizável. Não é uma pesquisa de campo e não há banca de escuta. Os limiares estão declarados abaixo.</p>
+<h1>2 Material</h1>
+<p>Seis clipes de 10 s, 44,1 kHz, 124 bpm, mistura igual à soma dos stems: remix denso, sample flip, rebalance de loop, vocal seco, vocal com reverberação e estresse de transiente, subgrave e fase. A voz é um tom com formantes, não um canto gravado. En Den Dino contribui com um trecho de 20 s a partir de 16,94 s, soma de kick, hat, snare, baixo e strings, sem vocal. A configuração aplicada a todos os quadros de stem é a vencedora da grade: dois deslocamentos temporais e sobreposição de 0,25.</p>
+<h1>3 Critérios</h1>
+<p>SI-SDR igual ou superior a 8 dB: utilizável com correção leve. De 4 dB até menos de 8 dB: utilizável com edição. Abaixo de 4 dB: quebra. A grade também observou erro médio abaixo de 80 Hz até 8 dB e correlação média de onset de pelo menos 0,35. Nenhuma configuração cumpriu o teto de subgrave. A escolhida foi a de maior SI-SDR médio, 0,384 dB. A média refeita nos arquivos de 16 bits é 0,386 dB.</p>
+<h1>4 Grade</h1>
+<p class="caption">Quadro 1 — Quatro configurações do HT Demucs</p>
+<table>
+<thead><tr><th>Deslocamentos</th><th>Sobreposição</th><th>SI-SDR médio</th><th>Erro de sub médio</th><th>Onset médio</th><th>Escolhida</th></tr></thead>
+<tbody id="grade-body"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+<p>Aumentar a sobreposição de 0,25 para 0,50 não melhorou a média. O segundo deslocamento melhorou a média em relação a um deslocamento só. A diferença entre a melhor configuração e a seguinte ficou acima de 0,3 dB, então o critério de ficar com a mais leve não se aplicou.</p>
+<h1>5 Corpus controlado</h1>
+<p>Bateria e baixo ficam acima de 14 dB em cinco dos seis clipes. A exceção é o baixo do rebalance, em 0,843 dB, quando uma síntese grave ocupa a mesma banda. A harmonia fica entre 3,243 dB e 3,620 dB no corpus e é classificada como quebra. A voz sintética fica entre −17,751 dB e −38,372 dB. No clipe reverberado, a energia dos outros stems na cauda supera a do vocal estimado em 39,567 dB. O clipe de estresse não derrubou o kit: a bateria permaneceu em 16,380 dB e o baixo em 40 Hz permaneceu em 16,817 dB.</p>
+
+<p class="caption">Quadro 2 — Remix denso</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-remix_denso"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+
+<p class="caption">Quadro 3 — Sample flip</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-sample_flip"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+
+<p class="caption">Quadro 4 — Rebalance de loop</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-loop_mascarado"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+
+<p class="caption">Quadro 5 — Remoção de vocal seco</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-vocal_seco"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+
+<p class="caption">Quadro 6 — Remoção de vocal com reverberação</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-vocal_reverb"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+
+<p class="caption">Quadro 7 — Estresse de transiente, subgrave e fase</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-estresse"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+<h1>6 En Den Dino</h1>
+<p>No trecho alinhado, a bateria chega a 27,018 dB e o baixo a 12,299 dB. As strings caem a −40,335 dB. Não havia vocal de referência, e o vocal estimado ficou 55,106 dB abaixo da mistura. A soma limpa, sem master, já basta para a harmonia quebrar. Bateria e baixo, nesse mesmo caso favorável, são utilizáveis com correção leve.</p>
+
+<p class="caption">Quadro 8 — En Den Dino</p>
+<table>
+<thead><tr><th>Stem</th><th>SI-SDR</th><th>Erro abaixo de 80 Hz</th><th>Correlação de onset</th><th>Uso na mix</th></tr></thead>
+<tbody id="tb-dino"></tbody>
+</table>
+<p>Fonte: protocolo computacional deste trabalho (2026).</p>
+
+<h1>7 Leitura operacional</h1>
+<p>Usar a estimativa para bateria eletrônica definida e para baixo que não divide o grave. Não usar a estimativa como sessão quando o alvo é harmonia, cordas, voz sintética, cauda reverberada ou o desfazimento de um mascaramento grave. A média de 0,384 dB não orienta essa escolha. A tabela por stem orienta.</p>
+<h1>8 Limites</h1>
+<p>Um modelo, clipes de dez e vinte segundos, voz sintética e um único multitrack sem canto e sem processamento não linear de master. Spleeter e Open-Unmix permanecem na revisão do artigo e não foram executados neste protocolo. Os arquivos longos de En Den Dino e os mixes de outros artistas ficam fora do repositório.</p>
+
+
+<div class="refs">
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 10520</strong>: informação e documentação — citações em documentos — apresentação. Rio de Janeiro: ABNT, 2002.</p>
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 14724</strong>: informação e documentação — trabalhos acadêmicos — apresentação. Rio de Janeiro: ABNT, 2011.</p>
+<p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 6023</strong>: informação e documentação — referências — elaboração. Rio de Janeiro: ABNT, 2018.</p>
+<p>CANO, Estefanía; FITZGERALD, Derry; LIUTKUS, Antoine; PLUMBLEY, Mark D.; STÖTER, Fabian-Robert. Musical source separation: an introduction. <strong>IEEE Signal Processing Magazine</strong>, v. 36, n. 1, p. 31-40, jan. 2019.</p>
+<p>DÉFOSSEZ, Alexandre. Hybrid spectrogram and waveform source separation. <strong>arXiv</strong>:2111.03600, 2021. Disponível em: https://arxiv.org/abs/2111.03600. Acesso em: 17 dez. 2026.</p>
+<p>DÉFOSSEZ, Alexandre; USUNIER, Nicolas; BOTTOU, Léon; BACH, Francis. Music source separation in the waveform domain. <strong>arXiv</strong>:1911.13254, 2019. Disponível em: https://arxiv.org/abs/1911.13254. Acesso em: 17 dez. 2026.</p>
+<p>HENNEQUIN, Romain; KHLIF, Anis; VOITURET, Felix; MOUSSALLAM, Manuel. Spleeter: a fast and efficient music source separation tool with pre-trained models. <strong>Journal of Open Source Software</strong>, v. 5, n. 50, p. 2154, 2020.</p>
+<p>LE ROUX, Jonathan; WISDOM, Scott; ERDOGAN, Hakan; HERSHEY, John R. SDR — half-baked or well done? In: IEEE INTERNATIONAL CONFERENCE ON ACOUSTICS, SPEECH AND SIGNAL PROCESSING, 2019, Brighton. <strong>Proceedings</strong> [...]. Brighton: IEEE, 2019. p. 626-630.</p>
+<p>MITSUFUJI, Yuki; FABBRO, Giorgio; UHLICH, Stefan; STÖTER, Fabian-Robert; DÉFOSSEZ, Alexandre; KIM, Minseok; CHOI, Woosung; YU, Chin-Yun; CHEUK, Kin-Wai. Music Demixing Challenge 2021. <strong>Frontiers in Signal Processing</strong>, v. 1, 808395, 2022. Disponível em: https://doi.org/10.3389/frsip.2021.808395. Acesso em: 17 dez. 2026.</p>
+<p>RAFII, Zafar; LIUTKUS, Antoine; STÖTER, Fabian-Robert; MIMILAKIS, Stylianos Ioannis; BITTNER, Rachel. MUSDB18: a corpus for music separation. 2017. Disponível em: https://doi.org/10.5281/zenodo.1117372. Acesso em: 17 dez. 2026.</p>
+<p>ROUARD, Simon; MASSA, Francisco; DÉFOSSEZ, Alexandre. Hybrid transformers for music source separation. <strong>arXiv</strong>:2211.08553, 2022. Disponível em: https://arxiv.org/abs/2211.08553. Acesso em: 17 dez. 2026.</p>
+<p>STÖTER, Fabian-Robert; UHLICH, Stefan; LIUTKUS, Antoine; MITSUFUJI, Yuki. Open-Unmix: a reference implementation for music source separation. <strong>Journal of Open Source Software</strong>, v. 4, n. 41, p. 1667, 2019.</p>
+<p>VINCENT, Emmanuel; GRIBONVAL, Rémi; FÉVOTTE, Cédric. Performance measurement in blind audio source separation. <strong>IEEE Transactions on Audio, Speech, and Language Processing</strong>, v. 14, n. 4, p. 1462-1469, 2006.</p>
+</div>
+
+
+<script>
+const RESULTS = {"model": "htdemucs", "sample_rate": 44100, "criterios": {"sub_error_db_max": 8.0, "onset_corr_min": 0.35, "margem_db": 0.3, "utilidade": {"utilizavel": "SI-SDR maior ou igual a 8 dB", "utilizavel_com_edicao": "SI-SDR de 4 dB até menos de 8 dB", "quebra": "SI-SDR menor que 4 dB"}}, "configs": [{"id": "s1_o025", "shifts": 1, "overlap": 0.25, "mean_si_sdr": -2.281, "mean_sub_error_db": 10.508, "mean_onset_corr": 0.466}, {"id": "s1_o05", "shifts": 1, "overlap": 0.5, "mean_si_sdr": -1.201, "mean_sub_error_db": 10.371, "mean_onset_corr": 0.466}, {"id": "s2_o025", "shifts": 2, "overlap": 0.25, "mean_si_sdr": 0.384, "mean_sub_error_db": 10.413, "mean_onset_corr": 0.468}, {"id": "s2_o05", "shifts": 2, "overlap": 0.5, "mean_si_sdr": -0.951, "mean_sub_error_db": 10.513, "mean_onset_corr": 0.468}], "winner": {"id": "s2_o025", "shifts": 2, "overlap": 0.25, "mean_si_sdr": 0.384, "mean_sub_error_db": 10.413, "mean_onset_corr": 0.468, "criterio": "maior_si_sdr_sem_configuracao_dentro_dos_limiares", "passou_limiar": false}, "clips": [{"id": "remix_denso", "label": "Remix denso", "situation": "remix", "focus": "Quatro stems ativos ao mesmo tempo, no arranjo mais próximo de uma faixa eletrônica completa.", "metrics": {"stems": {"drums": {"si_sdr": 16.69, "sub_error_db": 0.764, "onset_corr": 1.0, "utilidade": "utilizavel"}, "bass": {"si_sdr": 16.851, "sub_error_db": 0.799, "onset_corr": 0.597, "utilidade": "utilizavel"}, "other": {"si_sdr": 3.375, "sub_error_db": 28.343, "onset_corr": 0.417, "utilidade": "quebra"}, "vocals": {"si_sdr": -31.502, "sub_error_db": 19.868, "onset_corr": -0.003, "utilidade": "quebra"}}, "bleed_corr": 0.049, "tail_leak_db": null, "vocal_vazio_db": null}, "audio": "audio/remix_denso", "figure": "figures/remix_denso.png"}, {"id": "sample_flip", "label": "Sample flip", "situation": "sample_flip", "focus": "Um compasso é fatiado e reordenado, como num loop recortado de bateria e baixo.", "metrics": {"stems": {"drums": {"si_sdr": 14.679, "sub_error_db": 0.897, "onset_corr": 0.999, "utilidade": "utilizavel"}, "bass": {"si_sdr": 15.416, "sub_error_db": 1.037, "onset_corr": 0.485, "utilidade": "utilizavel"}, "other": {"si_sdr": 3.62, "sub_error_db": 7.625, "onset_corr": 0.385, "utilidade": "quebra"}, "vocals": {"si_sdr": -18.449, "sub_error_db": 0.89, "onset_corr": 0.361, "utilidade": "quebra"}}, "bleed_corr": 0.073, "tail_leak_db": null, "vocal_vazio_db": null}, "audio": "audio/sample_flip", "figure": "figures/sample_flip.png"}, {"id": "loop_mascarado", "label": "Rebalance de loop", "situation": "rebalance", "focus": "Síntese grave no stem de harmonia ocupa a mesma região do kick e do baixo.", "metrics": {"stems": {"drums": {"si_sdr": 14.148, "sub_error_db": 0.718, "onset_corr": 0.999, "utilidade": "utilizavel"}, "bass": {"si_sdr": 0.843, "sub_error_db": 0.799, "onset_corr": 0.213, "utilidade": "quebra"}, "other": {"si_sdr": -24.837, "sub_error_db": 21.286, "onset_corr": 0.059, "utilidade": "quebra"}, "vocals": {"si_sdr": -38.372, "sub_error_db": 20.871, "onset_corr": -0.001, "utilidade": "quebra"}}, "bleed_corr": 0.053, "tail_leak_db": null, "vocal_vazio_db": null}, "audio": "audio/loop_mascarado", "figure": "figures/loop_mascarado.png"}, {"id": "vocal_seco", "label": "Remoção de vocal seco", "situation": "vocal_seco", "focus": "Voz sem cauda longa, com acompanhamento presente e seco.", "metrics": {"stems": {"drums": {"si_sdr": 16.637, "sub_error_db": 0.79, "onset_corr": 1.0, "utilidade": "utilizavel"}, "bass": {"si_sdr": 16.429, "sub_error_db": 0.803, "onset_corr": 0.581, "utilidade": "utilizavel"}, "other": {"si_sdr": 3.363, "sub_error_db": 27.33, "onset_corr": 0.414, "utilidade": "quebra"}, "vocals": {"si_sdr": -25.72, "sub_error_db": 19.929, "onset_corr": 0.001, "utilidade": "quebra"}}, "bleed_corr": 0.052, "tail_leak_db": null, "vocal_vazio_db": null}, "audio": "audio/vocal_seco", "figure": "figures/vocal_seco.png"}, {"id": "vocal_reverb", "label": "Remoção de vocal com reverberação", "situation": "reverb", "focus": "A voz seca cessa por volta de 6 s e a cauda segue até o fim do clipe.", "metrics": {"stems": {"drums": {"si_sdr": 16.485, "sub_error_db": 0.721, "onset_corr": 1.0, "utilidade": "utilizavel"}, "bass": {"si_sdr": 16.102, "sub_error_db": 0.807, "onset_corr": 0.612, "utilidade": "utilizavel"}, "other": {"si_sdr": 3.599, "sub_error_db": 29.969, "onset_corr": 0.414, "utilidade": "quebra"}, "vocals": {"si_sdr": -17.751, "sub_error_db": 18.917, "onset_corr": 0.064, "utilidade": "quebra"}}, "bleed_corr": 0.034, "tail_leak_db": 39.567, "vocal_vazio_db": null}, "audio": "audio/vocal_reverb", "figure": "figures/vocal_reverb.png"}, {"id": "estresse", "label": "Estresse de transiente, subgrave e fase", "situation": "estresse", "focus": "Kick com cancelamento de fase, caixa de ataque curtíssimo e baixo em 40 Hz.", "metrics": {"stems": {"drums": {"si_sdr": 16.38, "sub_error_db": 0.917, "onset_corr": 1.0, "utilidade": "utilizavel"}, "bass": {"si_sdr": 16.817, "sub_error_db": 0.772, "onset_corr": 0.352, "utilidade": "utilizavel"}, "other": {"si_sdr": 3.243, "sub_error_db": 28.624, "onset_corr": 0.305, "utilidade": "quebra"}, "vocals": {"si_sdr": -28.79, "sub_error_db": 17.051, "onset_corr": -0.027, "utilidade": "quebra"}}, "bleed_corr": 0.036, "tail_leak_db": null, "vocal_vazio_db": null}, "audio": "audio/estresse", "figure": "figures/estresse.png"}], "en_den_dino": {"id": "en_den_dino", "label": "En Den Dino", "situation": "material_alinhado", "focus": "Trecho de 20 s com maior energia de kick. Bateria é a soma de kick, hat e snare; strings entram como other; não há vocal. O mix é a soma dos stems.", "start_seconds": 16.94, "metrics": {"stems": {"drums": {"si_sdr": 27.018, "sub_error_db": 0.052, "onset_corr": 0.999, "utilidade": "utilizavel"}, "bass": {"si_sdr": 12.299, "sub_error_db": 0.149, "onset_corr": 0.99, "utilidade": "utilizavel"}, "other": {"si_sdr": -40.335, "sub_error_db": 20.571, "onset_corr": 0.024, "utilidade": "quebra"}, "vocals": {"si_sdr": null, "sub_error_db": null, "onset_corr": null, "utilidade": "nao_se_aplica"}}, "bleed_corr": 0.082, "tail_leak_db": null, "vocal_vazio_db": -55.106}, "audio": "audio/en_den_dino", "figure": "figures/en_den_dino.png"}};
+const STEM = [
+  ["drums", "Bateria"],
+  ["bass", "Baixo"],
+  ["other", "Outros"],
+  ["vocals", "Voz"]
+];
+const USE = {
+  utilizavel: "Utilizável",
+  utilizavel_com_edicao: "Utilizável com edição",
+  quebra: "Quebra",
+  nao_se_aplica: "Não se aplica"
+};
+function cell(value, suffix) {
+  if (value === null || value === undefined) return "—";
+  return Number(value).toFixed(3).replace(".", ",") + (suffix || "");
+}
+function rowCells(score) {
+  return "<td>" + cell(score.si_sdr, " dB") + "</td><td>" + cell(score.sub_error_db, " dB") + "</td><td>" + cell(score.onset_corr) + "</td><td>" + USE[score.utilidade] + "</td>";
+}
+function fillClip(id, clip) {
+  const body = document.getElementById(id);
+  if (!body) return;
+  body.innerHTML = STEM.map(function (item) {
+    return "<tr><td>" + item[1] + "</td>" + rowCells(clip.metrics.stems[item[0]]) + "</tr>";
+  }).join("");
+}
+function fillGrade() {
+  const body = document.getElementById("grade-body");
+  if (!body) return;
+  body.innerHTML = RESULTS.configs.map(function (row) {
+    const mark = row.shifts === RESULTS.winner.shifts && row.overlap === RESULTS.winner.overlap ? "Sim" : "Não";
+    return "<tr><td>" + row.shifts + "</td><td>" + String(row.overlap).replace(".", ",") + "</td><td>" + cell(row.mean_si_sdr, " dB") + "</td><td>" + cell(row.mean_sub_error_db, " dB") + "</td><td>" + cell(row.mean_onset_corr) + "</td><td>" + mark + "</td></tr>";
+  }).join("");
+}
+fillGrade();
+RESULTS.clips.forEach(function (clip) { fillClip("tb-" + clip.id, clip); });
+fillClip("tb-dino", RESULTS.en_den_dino);
+</script>
+
+</body>
+</html>

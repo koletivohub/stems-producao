@@ -1,0 +1,10 @@
+.DS_Store
+experimento/.venv/
+experimento/.cache/
+experimento/results/tmp/
+**/__pycache__/
+web/node_modules/
+web/dist/
+audio-autor/
+*.pt
+.vercel

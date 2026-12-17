@@ -1,0 +1,334 @@
+{
+  "model": "htdemucs",
+  "sample_rate": 44100,
+  "criterios": {
+    "sub_error_db_max": 8.0,
+    "onset_corr_min": 0.35,
+    "margem_db": 0.3,
+    "utilidade": {
+      "utilizavel": "SI-SDR maior ou igual a 8 dB",
+      "utilizavel_com_edicao": "SI-SDR de 4 dB até menos de 8 dB",
+      "quebra": "SI-SDR menor que 4 dB"
+    }
+  },
+  "configs": [
+    {
+      "id": "s1_o025",
+      "shifts": 1,
+      "overlap": 0.25,
+      "mean_si_sdr": -2.281,
+      "mean_sub_error_db": 10.508,
+      "mean_onset_corr": 0.466
+    },
+    {
+      "id": "s1_o05",
+      "shifts": 1,
+      "overlap": 0.5,
+      "mean_si_sdr": -1.201,
+      "mean_sub_error_db": 10.371,
+      "mean_onset_corr": 0.466
+    },
+    {
+      "id": "s2_o025",
+      "shifts": 2,
+      "overlap": 0.25,
+      "mean_si_sdr": 0.384,
+      "mean_sub_error_db": 10.413,
+      "mean_onset_corr": 0.468
+    },
+    {
+      "id": "s2_o05",
+      "shifts": 2,
+      "overlap": 0.5,
+      "mean_si_sdr": -0.951,
+      "mean_sub_error_db": 10.513,
+      "mean_onset_corr": 0.468
+    }
+  ],
+  "winner": {
+    "id": "s2_o025",
+    "shifts": 2,
+    "overlap": 0.25,
+    "mean_si_sdr": 0.384,
+    "mean_sub_error_db": 10.413,
+    "mean_onset_corr": 0.468,
+    "criterio": "maior_si_sdr_sem_configuracao_dentro_dos_limiares",
+    "passou_limiar": false
+  },
+  "clips": [
+    {
+      "id": "remix_denso",
+      "label": "Remix denso",
+      "situation": "remix",
+      "focus": "Quatro stems ativos ao mesmo tempo, no arranjo mais próximo de uma faixa eletrônica completa.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 16.69,
+            "sub_error_db": 0.764,
+            "onset_corr": 1.0,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 16.851,
+            "sub_error_db": 0.799,
+            "onset_corr": 0.597,
+            "utilidade": "utilizavel"
+          },
+          "other": {
+            "si_sdr": 3.375,
+            "sub_error_db": 28.343,
+            "onset_corr": 0.417,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -31.502,
+            "sub_error_db": 19.868,
+            "onset_corr": -0.003,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.049,
+        "tail_leak_db": null,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/remix_denso",
+      "figure": "figures/remix_denso.png"
+    },
+    {
+      "id": "sample_flip",
+      "label": "Sample flip",
+      "situation": "sample_flip",
+      "focus": "Um compasso é fatiado e reordenado, como num loop recortado de bateria e baixo.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 14.679,
+            "sub_error_db": 0.897,
+            "onset_corr": 0.999,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 15.416,
+            "sub_error_db": 1.037,
+            "onset_corr": 0.485,
+            "utilidade": "utilizavel"
+          },
+          "other": {
+            "si_sdr": 3.62,
+            "sub_error_db": 7.625,
+            "onset_corr": 0.385,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -18.449,
+            "sub_error_db": 0.89,
+            "onset_corr": 0.361,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.073,
+        "tail_leak_db": null,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/sample_flip",
+      "figure": "figures/sample_flip.png"
+    },
+    {
+      "id": "loop_mascarado",
+      "label": "Rebalance de loop",
+      "situation": "rebalance",
+      "focus": "Síntese grave no stem de harmonia ocupa a mesma região do kick e do baixo.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 14.148,
+            "sub_error_db": 0.718,
+            "onset_corr": 0.999,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 0.843,
+            "sub_error_db": 0.799,
+            "onset_corr": 0.213,
+            "utilidade": "quebra"
+          },
+          "other": {
+            "si_sdr": -24.837,
+            "sub_error_db": 21.286,
+            "onset_corr": 0.059,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -38.372,
+            "sub_error_db": 20.871,
+            "onset_corr": -0.001,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.053,
+        "tail_leak_db": null,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/loop_mascarado",
+      "figure": "figures/loop_mascarado.png"
+    },
+    {
+      "id": "vocal_seco",
+      "label": "Remoção de vocal seco",
+      "situation": "vocal_seco",
+      "focus": "Voz sem cauda longa, com acompanhamento presente e seco.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 16.637,
+            "sub_error_db": 0.79,
+            "onset_corr": 1.0,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 16.429,
+            "sub_error_db": 0.803,
+            "onset_corr": 0.581,
+            "utilidade": "utilizavel"
+          },
+          "other": {
+            "si_sdr": 3.363,
+            "sub_error_db": 27.33,
+            "onset_corr": 0.414,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -25.72,
+            "sub_error_db": 19.929,
+            "onset_corr": 0.001,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.052,
+        "tail_leak_db": null,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/vocal_seco",
+      "figure": "figures/vocal_seco.png"
+    },
+    {
+      "id": "vocal_reverb",
+      "label": "Remoção de vocal com reverberação",
+      "situation": "reverb",
+      "focus": "A voz seca cessa por volta de 6 s e a cauda segue até o fim do clipe.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 16.485,
+            "sub_error_db": 0.721,
+            "onset_corr": 1.0,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 16.102,
+            "sub_error_db": 0.807,
+            "onset_corr": 0.612,
+            "utilidade": "utilizavel"
+          },
+          "other": {
+            "si_sdr": 3.599,
+            "sub_error_db": 29.969,
+            "onset_corr": 0.414,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -17.751,
+            "sub_error_db": 18.917,
+            "onset_corr": 0.064,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.034,
+        "tail_leak_db": 39.567,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/vocal_reverb",
+      "figure": "figures/vocal_reverb.png"
+    },
+    {
+      "id": "estresse",
+      "label": "Estresse de transiente, subgrave e fase",
+      "situation": "estresse",
+      "focus": "Kick com cancelamento de fase, caixa de ataque curtíssimo e baixo em 40 Hz.",
+      "metrics": {
+        "stems": {
+          "drums": {
+            "si_sdr": 16.38,
+            "sub_error_db": 0.917,
+            "onset_corr": 1.0,
+            "utilidade": "utilizavel"
+          },
+          "bass": {
+            "si_sdr": 16.817,
+            "sub_error_db": 0.772,
+            "onset_corr": 0.352,
+            "utilidade": "utilizavel"
+          },
+          "other": {
+            "si_sdr": 3.243,
+            "sub_error_db": 28.624,
+            "onset_corr": 0.305,
+            "utilidade": "quebra"
+          },
+          "vocals": {
+            "si_sdr": -28.79,
+            "sub_error_db": 17.051,
+            "onset_corr": -0.027,
+            "utilidade": "quebra"
+          }
+        },
+        "bleed_corr": 0.036,
+        "tail_leak_db": null,
+        "vocal_vazio_db": null
+      },
+      "audio": "audio/estresse",
+      "figure": "figures/estresse.png"
+    }
+  ],
+  "en_den_dino": {
+    "id": "en_den_dino",
+    "label": "En Den Dino",
+    "situation": "material_alinhado",
+    "focus": "Trecho de 20 s com maior energia de kick. Bateria é a soma de kick, hat e snare; strings entram como other; não há vocal. O mix é a soma dos stems.",
+    "start_seconds": 16.94,
+    "metrics": {
+      "stems": {
+        "drums": {
+          "si_sdr": 27.018,
+          "sub_error_db": 0.052,
+          "onset_corr": 0.999,
+          "utilidade": "utilizavel"
+        },
+        "bass": {
+          "si_sdr": 12.299,
+          "sub_error_db": 0.149,
+          "onset_corr": 0.99,
+          "utilidade": "utilizavel"
+        },
+        "other": {
+          "si_sdr": -40.335,
+          "sub_error_db": 20.571,
+          "onset_corr": 0.024,
+          "utilidade": "quebra"
+        },
+        "vocals": {
+          "si_sdr": null,
+          "sub_error_db": null,
+          "onset_corr": null,
+          "utilidade": "nao_se_aplica"
+        }
+      },
+      "bleed_corr": 0.082,
+      "tail_leak_db": null,
+      "vocal_vazio_db": -55.106
+    },
+    "audio": "audio/en_den_dino",
+    "figure": "figures/en_den_dino.png"
+  }
+}
